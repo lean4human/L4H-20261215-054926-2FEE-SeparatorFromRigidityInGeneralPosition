@@ -1,0 +1,76 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Lemma 3.1. Let G be a minimally d-rigid graph on at least d+ 2 vertices. If every\ngeneral-position realization of G in Rd is infinitesimally rigid, then G has a separator of\nsize at most d.",
+      "id": "rigidseparator",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ d n : ℕ, 2 ≤ d → d + 2 ≤ n → ∀ G : SimpleGraph (Fin n),\n    G.edgeSet.ncard = d*n - Nat.choose (d+1) 2 →\n    (∀ p : Fin n → Fin d → ℝ, genericPlacement p → rankRigid G p) →\n    (∀ p : Fin n → Fin d → ℝ, inGeneralPosition p → rankRigid G p) →\n    ¬ highConnectivity G d",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-8a1e803c7e37e222af23f3750afd058eb81d71dc",
+  "reading": {
+    "en": {
+      "contribution": "The graph has a small vertex separator under a rank condition on every realization in general position.",
+      "credit": "Dubin and Peled combine three rigidity results in Lemma 3.1.",
+      "motivation": "This supplies a separator before any assumption of weak saturation.",
+      "statement": "Some set of at most $d$ vertices disconnects the graph when removed.",
+      "title": "Separators forced by infinitesimal rigidity in general position"
+    },
+    "zh": {
+      "contribution": "一般位置实现的秩条件保证图有小分隔集。",
+      "credit": "Dubin 和 Peled 在引理 3.1 中结合了三个刚性结果。",
+      "motivation": "无需预先假设弱饱和即可得到小分隔集。",
+      "statement": "存在至多含 $d$ 个顶点的集合，删去后图不连通。",
+      "title": "一般位置下的无穷小刚性保证存在小分隔集"
+    }
+  },
+  "repository": "lean4human/L4H-20261215-054926-2FEE-SeparatorFromRigidityInGeneralPosition",
+  "review_scope": {
+    "boundary_cases": "At least two vertices remain after deletion.",
+    "correspondence": {
+      "conclusion": "Some set of at most $d$ vertices disconnects the graph when removed.",
+      "correspondence": "Negating highConnectivity gives a partition of the remaining vertices into two nonempty sets without a cross edge. This is equivalent to disconnection.",
+      "definitions": "Fix $d\\ge2$ and a simple graph on $n\\ge d+2$ vertices with $dn-\\binom{d+1}2$ edges. Its rigidity matrix has rank equal to the edge count at every generic placement in $\\mathbb R^d$ and at every placement in general position. Generic means all coordinates are algebraically independent over $\\mathbb Q$. General position requires affine independence on every subset of at most $d+1$ vertices.",
+      "hypotheses": "The edge count and the generic rank together give minimal rigidity.",
+      "reviewer": "site-review-LkYyRvK0OpUk0-Gp3XRYkB94orvF3AZ8sv-CDmuabDs",
+      "scope": "p. 6, Lemma 3.1",
+      "source_statement": "Lemma 3.1. Let G be a minimally d-rigid graph on at least d+ 2 vertices. If every\ngeneral-position realization of G in Rd is infinitesimally rigid, then G has a separator of\nsize at most d."
+    },
+    "dependencies": "Finite partitions, matrix rank and affine independence.",
+    "domains": "Finite simple graphs and real placements.",
+    "nonvacuity": "Two simplices sharing a facet give the edge count and admit no relative infinitesimal motion in general position.",
+    "preparer": "site-publication-8a1e803c7e37e222af23f3750afd058eb81d71dc",
+    "reviewer": "site-review-LkYyRvK0OpUk0-Gp3XRYkB94orvF3AZ8sv-CDmuabDs",
+    "source_sha256": "89ae416bb9a3fae2220cceffac63b5ca2b038eabac1880ab0492bda05f409afc",
+    "target_digest": "a77bbcf8784daa1ee97b87ddf758bf792f6ec599ed96cf7f2bf0a19c11f652c6"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Oren Dubin",
+      "Yuval Peled"
+    ],
+    "locator": "p. 6, Lemma 3.1",
+    "path": "README.md",
+    "prior_credit": "Dubin and Peled combine three rigidity results in Lemma 3.1.",
+    "revision": "8a1e803c7e37e222af23f3750afd058eb81d71dc",
+    "sha256": "89ae416bb9a3fae2220cceffac63b5ca2b038eabac1880ab0492bda05f409afc"
+  },
+  "source_digest": "89ae416bb9a3fae2220cceffac63b5ca2b038eabac1880ab0492bda05f409afc",
+  "sources": {
+    "README.md": {
+      "sha256": "89ae416bb9a3fae2220cceffac63b5ca2b038eabac1880ab0492bda05f409afc"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef rigidityMatrix {n d : ℕ} (G : SimpleGraph (Fin n)) (p : Fin n → Fin d → ℝ) :\n    Matrix {e : Fin n × Fin n // e.1 < e.2 ∧ G.Adj e.1 e.2} (Fin n × Fin d) ℝ :=\n  fun e z =>\n    if z.1 = e.val.1 then p e.val.1 z.2 - p e.val.2 z.2\n    else if z.1 = e.val.2 then p e.val.2 z.2 - p e.val.1 z.2\n    else 0\n\ndef rankRigid {n d : ℕ} (G : SimpleGraph (Fin n)) (p : Fin n → Fin d → ℝ) : Prop :=\n  (rigidityMatrix G p).rank = d * n - Nat.choose (d + 1) 2\n\ndef completesClique {n : ℕ} (d : ℕ) (G H : SimpleGraph (Fin n)) : Prop :=\n  ∃ x y, x ≠ y ∧ ¬ G.Adj x y ∧\n    (∀ v w, H.Adj v w ↔ G.Adj v w ∨ (v = x ∧ w = y) ∨ (v = y ∧ w = x)) ∧\n    ∃ S : Finset (Fin n), S.card = d + 2 ∧ x ∈ S ∧ y ∈ S ∧\n      ∀ v ∈ S, ∀ w ∈ S, v ≠ w → H.Adj v w\n\ndef genericPlacement {n d : ℕ} (p : Fin n → Fin d → ℝ) :=\n  AlgebraicIndependent ℚ (fun z : Fin n × Fin d => p z.1 z.2)\n\ndef inGeneralPosition {n d : ℕ} (p : Fin n → Fin d → ℝ) :=\n  ∀ S : Finset (Fin n), S.card ≤ d + 1 → AffineIndependent ℝ (fun i : ↥S => p i.val)\n\ndef highConnectivity {n : ℕ} (G : SimpleGraph (Fin n)) (d : ℕ) :=\n  ∀ S A B : Finset (Fin n), S.card ≤ d → A.Nonempty → B.Nonempty →\n    Disjoint A B → A ∪ B = Finset.univ \\ S →\n    ∃ u ∈ A, ∃ v ∈ B, G.Adj u v\n\ndef wishpool_target_prop : Prop :=\n  ∀ d n : ℕ, 2 ≤ d → d + 2 ≤ n → ∀ G : SimpleGraph (Fin n),\n    G.edgeSet.ncard = d*n - Nat.choose (d+1) 2 →\n    (∀ p : Fin n → Fin d → ℝ, genericPlacement p → rankRigid G p) →\n    (∀ p : Fin n → Fin d → ℝ, inGeneralPosition p → rankRigid G p) →\n    ¬ highConnectivity G d",
+    "state": "preparing",
+    "target_digest": "a77bbcf8784daa1ee97b87ddf758bf792f6ec599ed96cf7f2bf0a19c11f652c6"
+  },
+  "target_id": "proposition"
+}
