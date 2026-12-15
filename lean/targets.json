@@ -9,5 +9,34 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261215-054926-2FEE-SeparatorFromRigidityInGeneralPosition",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "state": "preparing",
+      "target_digest": "a77bbcf8784daa1ee97b87ddf758bf792f6ec599ed96cf7f2bf0a19c11f652c6",
+      "source": {
+        "revision": "8a1e803c7e37e222af23f3750afd058eb81d71dc",
+        "path": "README.md",
+        "sha256": "89ae416bb9a3fae2220cceffac63b5ca2b038eabac1880ab0492bda05f409afc",
+        "authors": [
+          "Oren Dubin",
+          "Yuval Peled"
+        ],
+        "locator": "p. 6, Lemma 3.1",
+        "prior_credit": "Dubin and Peled combine three rigidity results in Lemma 3.1."
+      },
+      "reading": {
+        "en": {
+          "statement": "Some set of at most $d$ vertices disconnects the graph when removed.",
+          "title": "Separators forced by infinitesimal rigidity in general position",
+          "value": "This supplies a separator before any assumption of weak saturation."
+        },
+        "zh": {
+          "statement": "存在至多含 $d$ 个顶点的集合，删去后图不连通。",
+          "title": "一般位置下的无穷小刚性保证存在小分隔集",
+          "value": "无需预先假设弱饱和即可得到小分隔集。"
+        }
+      }
+    }
+  }
 }
