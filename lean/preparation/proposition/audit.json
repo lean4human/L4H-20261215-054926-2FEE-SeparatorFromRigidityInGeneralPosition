@@ -1,0 +1,25 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The smallest order still admits separators and includes graphs obtained by deleting one edge of a complete graph.",
+      "clause": "rigidseparator",
+      "conclusion": "Negating the connectivity predicate yields a separating set of size at most d with no cross edges.",
+      "definitions": "The no-small-separator condition partitions the vertices outside each candidate deleted set into two nonempty sides.",
+      "dependencies": "Combine universal rigidity existence and the generic global transfer, then use redundant rigidity against the exact edge count.",
+      "hypotheses": "Minimal rigidity and full rank at every general-position placement are both stipulated, with n at least d plus two.",
+      "nonvacuity": "Two simplices glued across a common d-vertex clique form a minimally rigid example with full rank in general position.",
+      "quantifiers": "The dimension is at least two in Section 3 and every minimally rigid graph in that dimension with enough vertices is covered.",
+      "scope_and_credit": "Dubin and Peled give this argument for Lemma 3.1 on page six.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "b76263f448388c7858318a87bab031ebb37d3f30b5cd9c49f47907452b56ee19",
+  "repository": "lean4human/L4H-20261215-054926-2FEE-SeparatorFromRigidityInGeneralPosition",
+  "reviewer_operation": "site-review-LkYyRvK0OpUk0-Gp3XRYkB94orvF3AZ8sv-CDmuabDs",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The dimension is at least two in Section 3 and every minimally rigid graph in that dimension with enough vertices is covered. Negating the connectivity predicate yields a separating set of size at most d with no cross edges. Combine universal rigidity existence and the generic global transfer, then use redundant rigidity against the exact edge count. Dubin and Peled give this argument for Lemma 3.1 on page six.",
+  "source_digest": "89ae416bb9a3fae2220cceffac63b5ca2b038eabac1880ab0492bda05f409afc",
+  "target_id": "proposition"
+}
