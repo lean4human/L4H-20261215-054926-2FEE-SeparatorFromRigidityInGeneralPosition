@@ -12,19 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "written-result",
-      "state": "preparing",
-      "target_digest": "a77bbcf8784daa1ee97b87ddf758bf792f6ec599ed96cf7f2bf0a19c11f652c6",
-      "source": {
-        "revision": "8a1e803c7e37e222af23f3750afd058eb81d71dc",
-        "path": "README.md",
-        "sha256": "89ae416bb9a3fae2220cceffac63b5ca2b038eabac1880ab0492bda05f409afc",
-        "authors": [
-          "Oren Dubin",
-          "Yuval Peled"
-        ],
-        "locator": "p. 6, Lemma 3.1",
-        "prior_credit": "Dubin and Peled combine three rigidity results in Lemma 3.1."
-      },
       "reading": {
         "en": {
           "statement": "Some set of at most $d$ vertices disconnects the graph when removed.",
@@ -36,7 +23,44 @@
           "title": "一般位置下的无穷小刚性保证存在小分隔集",
           "value": "无需预先假设弱饱和即可得到小分隔集。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "At least two vertices remain after deletion.",
+        "correspondence": {
+          "conclusion": "Some set of at most $d$ vertices disconnects the graph when removed.",
+          "correspondence": "Negating highConnectivity gives a partition of the remaining vertices into two nonempty sets without a cross edge. This is equivalent to disconnection.",
+          "definitions": "Fix $d\\ge2$ and a simple graph on $n\\ge d+2$ vertices with $dn-\\binom{d+1}2$ edges. Its rigidity matrix has rank equal to the edge count at every generic placement in $\\mathbb R^d$ and at every placement in general position. Generic means all coordinates are algebraically independent over $\\mathbb Q$. General position requires affine independence on every subset of at most $d+1$ vertices.",
+          "hypotheses": "The edge count and the generic rank together give minimal rigidity.",
+          "reviewer": "site-review-LkYyRvK0OpUk0-Gp3XRYkB94orvF3AZ8sv-CDmuabDs",
+          "scope": "p. 6, Lemma 3.1",
+          "source_statement": "Lemma 3.1. Let G be a minimally d-rigid graph on at least d+ 2 vertices. If every\ngeneral-position realization of G in Rd is infinitesimally rigid, then G has a separator of\nsize at most d."
+        },
+        "dependencies": "Finite partitions, matrix rank and affine independence.",
+        "domains": "Finite simple graphs and real placements.",
+        "evidence": {
+          "audit_sha256": "0cda89af4e4efd5b29901d3d5e952038845d602b4e0862e506fa1ac96d0a1765",
+          "owner_pull_request": 1,
+          "proposal_sha256": "b76263f448388c7858318a87bab031ebb37d3f30b5cd9c49f47907452b56ee19"
+        },
+        "nonvacuity": "Two simplices sharing a facet give the edge count and admit no relative infinitesimal motion in general position.",
+        "preparer": "site-publication-8a1e803c7e37e222af23f3750afd058eb81d71dc",
+        "reviewer": "site-review-LkYyRvK0OpUk0-Gp3XRYkB94orvF3AZ8sv-CDmuabDs",
+        "source_sha256": "89ae416bb9a3fae2220cceffac63b5ca2b038eabac1880ab0492bda05f409afc",
+        "target_digest": "a77bbcf8784daa1ee97b87ddf758bf792f6ec599ed96cf7f2bf0a19c11f652c6"
+      },
+      "source": {
+        "authors": [
+          "Oren Dubin",
+          "Yuval Peled"
+        ],
+        "locator": "p. 6, Lemma 3.1",
+        "path": "README.md",
+        "prior_credit": "Dubin and Peled combine three rigidity results in Lemma 3.1.",
+        "revision": "8a1e803c7e37e222af23f3750afd058eb81d71dc",
+        "sha256": "89ae416bb9a3fae2220cceffac63b5ca2b038eabac1880ab0492bda05f409afc"
+      },
+      "state": "ready",
+      "target_digest": "a77bbcf8784daa1ee97b87ddf758bf792f6ec599ed96cf7f2bf0a19c11f652c6"
     }
   }
 }
